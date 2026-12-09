@@ -6,7 +6,8 @@ echo $HOME
 mkdir build
 cd build
 
-X11=NO NETCDF_PATH=/mingw64 HDF5_PATH=/mingw64 CGNS_PATH=/mingw64 MPI=NO bash ../cmake-config
+: "${MINGW_PREFIX:?MINGW_PREFIX must be set by the MSYS2 environment}"
+X11=NO NETCDF_PATH="$MINGW_PREFIX" HDF5_PATH="$MINGW_PREFIX" CGNS_PATH="$MINGW_PREFIX" MPI=NO bash ../cmake-config
 make -k -j4
 make install
 #ctest -j 4 --output-on-failure
