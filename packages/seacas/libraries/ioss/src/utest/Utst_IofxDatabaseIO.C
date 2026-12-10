@@ -5,6 +5,7 @@
 // See packages/seacas/LICENSE for details
 
 #include "Ionit_Initializer.h"
+#include "Ioss_CodeTypes.h"
 #include "Ioss_DBUsage.h"
 #include "Ioss_ElementBlock.h"
 #include "Ioss_ElementTopology.h"
@@ -12,7 +13,9 @@
 #include "Ioss_Hex8.h"
 #include "Ioss_NodeBlock.h"
 #include "Ioss_NodeSet.h"
+#if defined(IOSS_ENABLE_POLYHEDRAL)
 #include "Ioss_Polyhedral.h"
+#endif
 #include "Ioss_PropertyManager.h"
 #include "Ioss_Region.h"
 #include "Ioss_ScopeGuard.h"
@@ -29,7 +32,6 @@
 #include <string>
 #include <vector>
 
-#include "Ioss_CodeTypes.h"
 #include "Ioss_Field.h"
 #include "Ioss_ParallelUtils.h"
 #include "Ioss_Property.h"
@@ -38,7 +40,9 @@
 
 namespace {
   std::string input_filename = "ADeDA.e";
+#if defined(IOSS_ENABLE_POLYHEDRAL)
   std::string two_polys_filename = "two_polys.e";
+#endif
 
   void test_topology(const Ioss::ElementTopology *topology, const std::string &gold_top,
                      const int parameteric_dim, const int num_vertices, const int num_nodes,
@@ -74,6 +78,7 @@ namespace {
     return db_io;
   }
 
+#if defined(IOSS_ENABLE_POLYHEDRAL)
   TEST_CASE("Ioex::two_polys")
   {
     Ioex::DatabaseIO *db_io = create_input_db_io(two_polys_filename);
@@ -149,6 +154,7 @@ namespace {
       }
     }
   }
+#endif
 
   TEST_CASE("Ioex::constructor")
   {
@@ -498,9 +504,12 @@ int main(IOSS_MAYBE_UNUSED int argc, char **argv)
              | Opt(input_filename, "filename")
                    ["-f"]["--filename"]
                    ("Filename to read mesh from.")
+#if defined(IOSS_ENABLE_POLYHEDRAL)
              | Opt(two_polys_filename, "filename")
                    ["--two-polys-filename"]
-                   ("Filename to read two_polys mesh from.");
+                   ("Filename to read two_polys mesh from.")
+#endif
+      ;
 
   // Now pass the new composite back to Catch2 so it uses that
   session.cli(cli);
@@ -511,6 +520,8 @@ int main(IOSS_MAYBE_UNUSED int argc, char **argv)
     return returnCode;
 
   fmt::print("input_filename: '{}'\n", input_filename);
+#if defined(IOSS_ENABLE_POLYHEDRAL)
   fmt::print("two_polys_filename: '{}'\n", two_polys_filename);
+#endif
   return session.run();
 }

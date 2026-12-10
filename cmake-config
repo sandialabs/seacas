@@ -316,6 +316,10 @@ USE_X11=$(check_valid USE_X11) || exit
 THREADSAFE=${THREADSAFE:-NO}
 THREADSAFE=$(check_valid THREADSAFE) || exit
 
+### Set to ON to enable experimental IOSS/Exodus nfaced/nsided polyhedral element support.
+POLYHEDRAL=${POLYHEDRAL:-NO}
+POLYHEDRAL=$(check_valid POLYHEDRAL) || exit
+
 function check_enable()
 {
     local path=$1
@@ -569,6 +573,7 @@ ${THREAD_SAFE_OPT} \
 \
 -D SEACASExodus_ENABLE_THREADSAFE:BOOL=${THREADSAFE} \
 -D SEACASIoss_ENABLE_THREADSAFE:BOOL=${THREADSAFE} \
+-D SEACASIoss_ENABLE_POLYHEDRAL:BOOL=${POLYHEDRAL} \
 \
 ${KOKKOS_SYMBOLS} \
 ${MPI_SYMBOLS} \
@@ -616,6 +621,7 @@ echo "     SHARED: ${SHARED}"
 echo "    FORTRAN: ${FORTRAN}"
 echo " BUILD_TYPE: ${BUILD_TYPE}"
 echo " THREADSAFE: ${THREADSAFE}"
+echo " POLYHEDRAL: ${POLYHEDRAL}"
 echo "       CRAY: ${CRAY}"
 echo " "
 echo -e "     NETCDF: $(echo_if_enabled ${USE_NETCDF} ${NETCDF_PATH})"

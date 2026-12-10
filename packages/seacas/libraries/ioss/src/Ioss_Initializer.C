@@ -51,8 +51,10 @@ Ioss::Initializer::Initializer()
 
   Ioss::Node::factory();
 
+#if defined(IOSS_ENABLE_POLYHEDRAL)
   Ioss::Polyhedral::factory();
   Ioss::Polygonal::factory();
+#endif
 
   Ioss::Pyramid5::factory();
   Ioss::Pyramid13::factory();

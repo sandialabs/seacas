@@ -6,6 +6,7 @@
  * See packages/seacas/LICENSE for details
  */
 #pragma once
+#include "Ioss_CodeTypes.h"
 #include "Ioss_Beam2.h"
 #include "Ioss_Beam3.h"
 #include "Ioss_Beam4.h"
@@ -21,8 +22,10 @@
 #include "Ioss_Hex9.h"
 #include "Ioss_Initializer.h"
 #include "Ioss_Node.h"
+#if defined(IOSS_ENABLE_POLYHEDRAL)
 #include "Ioss_Polyhedral.h"
 #include "Ioss_Polygonal.h"
+#endif
 #include "Ioss_Pyramid13.h"
 #include "Ioss_Pyramid14.h"
 #include "Ioss_Pyramid18.h"
