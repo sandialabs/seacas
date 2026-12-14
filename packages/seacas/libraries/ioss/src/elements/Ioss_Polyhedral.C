@@ -44,7 +44,8 @@ void Ioss::Polyhedral::factory()
   Ioss::St_Polyhedral::factory();
 }
 
-Ioss::Polyhedral::Polyhedral() : Ioss::ElementTopology(Ioss::Polyhedral::name, Ioss::Polyhedral::name)
+Ioss::Polyhedral::Polyhedral()
+    : Ioss::ElementTopology(Ioss::Polyhedral::name, Ioss::Polyhedral::name)
 {
   Ioss::ElementTopology::alias(Ioss::Polyhedral::name, "Polyhedral");
   Ioss::ElementTopology::alias(Ioss::Polyhedral::name, "nfaced");

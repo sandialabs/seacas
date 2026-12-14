@@ -500,14 +500,11 @@ int main(IOSS_MAYBE_UNUSED int argc, char **argv)
 
   // Build a new parser on top of Catch2's
   using namespace Catch::Clara;
-  auto cli = session.cli()
-             | Opt(input_filename, "filename")
-                   ["-f"]["--filename"]
-                   ("Filename to read mesh from.")
+  auto cli = session.cli() |
+             Opt(input_filename, "filename")["-f"]["--filename"]("Filename to read mesh from.")
 #if defined(IOSS_ENABLE_POLYHEDRAL)
-             | Opt(two_polys_filename, "filename")
-                   ["--two-polys-filename"]
-                   ("Filename to read two_polys mesh from.")
+             | Opt(two_polys_filename,
+                   "filename")["--two-polys-filename"]("Filename to read two_polys mesh from.")
 #endif
       ;
 

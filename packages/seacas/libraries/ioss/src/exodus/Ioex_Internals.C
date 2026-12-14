@@ -1945,10 +1945,10 @@ int Internals::put_metadata(const std::vector<ElemBlock> &blocks, bool count_onl
     // Safeguard for variable-size elements which may have zero nodes per entity.
     if (blocks[iblk].nodesPerEntity > 0) {
       status = nc_def_dim(exodusFilePtr, DIM_NUM_NOD_PER_EL(iblk + 1), blocks[iblk].nodesPerEntity,
-                       &nelnoddim);
-    } else {
-      status = nc_def_dim(exodusFilePtr, DIM_NUM_NOD_PER_EL(iblk + 1), 1,
-                        &nelnoddim);
+                          &nelnoddim);
+    }
+    else {
+      status = nc_def_dim(exodusFilePtr, DIM_NUM_NOD_PER_EL(iblk + 1), 1, &nelnoddim);
     }
 
     if (status != EX_NOERR) {

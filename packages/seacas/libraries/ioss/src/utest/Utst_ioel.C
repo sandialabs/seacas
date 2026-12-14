@@ -126,7 +126,8 @@ namespace {
 
 #if defined(IOSS_ENABLE_POLYHEDRAL)
     if (element->name() == "nfaced" || element->name() == "nsided") {
-      fmt::print(stderr, "\n\tSkipping {} since cannot assume constant number of nodes", element->name());
+      fmt::print(stderr, "\n\tSkipping {} since cannot assume constant number of nodes",
+                 element->name());
       return;
     }
 #endif

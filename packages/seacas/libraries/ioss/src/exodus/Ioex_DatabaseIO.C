@@ -92,7 +92,8 @@ namespace {
   void get_polyhedra_entity_count_data(int exoid, ex_entity_type type, ex_entity_id id, void *data)
   {
     int  ierr = 0;
-    int *entity_counts; // ex_get_entity_count... only takes in an int* cant do the separate int64_t case
+    int *entity_counts; // ex_get_entity_count... only takes in an int* cant do the separate int64_t
+                        // case
     entity_counts = static_cast<int *>(data);
     ierr          = ex_get_entity_count_per_polyhedra(exoid, type, id, entity_counts);
 
@@ -2713,7 +2714,7 @@ namespace Ioex {
                 assert(field.get_component_count(Ioss::Field::InOut::INPUT) == face_nodes);
               }
 #else
-              assert(field.get_component_count(Ioss::Field::InOut::INPUT) == face_nodes);
+            assert(field.get_component_count(Ioss::Field::InOut::INPUT) == face_nodes);
 #endif
 
               get_connectivity_data(get_file_pointer(), data, EX_FACE_BLOCK, id, 0);
